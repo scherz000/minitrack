@@ -1,0 +1,50 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+main {
+  display: flex;
+  font-family: "Trebuchet MS";
+}
+
+.logo {
+  position: absolute;
+  top: 5px;
+  left: 5px;
+}
+
+.leftSide {
+  width: 250px;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+
+  position: fixed;
+  top: 0;
+  left: -200px;
+
+  border-radius: 0 40px 40px 0;
+  border-right: 5px solid rgba(179, 179, 179, 0.3);
+
+  box-shadow: 5px 0 5px 0 rgb(204, 204, 204);
+
+  transition: 0.3s ease;
+}
+
+.leftSide:hover {
+  left: 0;
+}
+
+.nav-element {
+  font-size: 30px;
+  color: rgb(186, 186, 186);
+  margin: 20px;
+}
+
+.nav-active {
+  color: rgb(93, 93, 93);
+}
