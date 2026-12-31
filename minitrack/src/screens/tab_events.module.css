@@ -1,0 +1,121 @@
+.page {
+  width: 100%;
+  max-width: 640px;
+  margin: 0 auto;
+}
+
+.title {
+  font-size: 40px;
+  color: #444;
+}
+
+.subtitle {
+  color: #777;
+  margin-bottom: 24px;
+}
+
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.tab {
+  padding: 8px 14px;
+  border: 1px solid #e5e5e5;
+  border-radius: 999px;
+  background: white;
+  color: #666;
+  font: inherit;
+  cursor: pointer;
+}
+
+.activeTab {
+  background: #e8edff;
+  border-color: #e8edff;
+  color: #3b5bdb;
+}
+
+.empty {
+  color: #999;
+  text-align: center;
+  padding: 32px;
+}
+
+.list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 20px;
+  background: white;
+  border: 1px solid #e5e5e5;
+  border-radius: 14px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  transition: 0.2s ease;
+}
+
+.card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.09);
+}
+
+.check {
+  width: 22px;
+  height: 22px;
+  accent-color: #3b5bdb;
+  cursor: pointer;
+}
+
+.details {
+  flex: 1;
+  min-width: 0;
+}
+
+.eventTitle {
+  font-size: 18px;
+  font-weight: 700;
+  color: #444;
+}
+
+.eventTime,
+.eventNote {
+  font-size: 14px;
+  color: #777;
+  margin-top: 4px;
+}
+
+.done {
+  opacity: 0.5;
+}
+
+.done .eventTitle {
+  text-decoration: line-through;
+}
+
+.iconButton {
+  width: 36px;
+  height: 36px;
+  border: none;
+  border-radius: 50%;
+  background: #f2f2f2;
+  color: #555;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.iconButton:hover {
+  background: #e4e4e4;
+}
+
+.delete:hover {
+  background: #ffe1e1;
+  color: #c62828;
+}

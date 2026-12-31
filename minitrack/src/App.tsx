@@ -1,10 +1,16 @@
 import { useState } from 'react'
 import './App.css'
 
-type Screen = "main" | "schedule" | "events" | "timer";
+type Screen = "main" | "schedule" | "events" | "timer" | "appearance";
 
 // Images / Assets
 import guestPhoto from "./assets/guest.jpg"
+
+// Screen
+import TabMain from "./screens/tab_main.tsx"
+import TabSchedule from "./screens/tab_schedule.tsx"
+import TabEvents from "./screens/tab_events.tsx"
+import TabTimer from "./screens/tab_timer.tsx"
 
 
 function App() {
@@ -18,10 +24,12 @@ function App() {
           <div className="logo-slogan">Your minimalist tracker</div>
         </div>
         <div className="navbar">
-          <div className="nav-element nav-active">Main</div>
-          <div className="nav-element">Schedule</div>
-          <div className="nav-element">Events</div>
-          <div className="nav-element">Timer</div>
+          <div className={`nav-element ${screen === 'main' ? 'nav-active' : ''}`} onClick ={()=>{setScreen("main")}}>Main</div>
+          <div className={`nav-element ${screen === 'schedule' ? 'nav-active' : ''}`} onClick={()=>{setScreen("schedule")}}>Schedule</div>
+          <div className={`nav-element ${screen === 'events' ? 'nav-active' : ''}`} onClick={()=>{setScreen("events")}}>Events</div>
+          <div className={`nav-element ${screen === 'timer' ? 'nav-active' : ''}`} onClick={()=>{setScreen("timer")}}>Timer</div>
+          <hr></hr>
+          <div className={`nav-element ${screen === 'appearance' ? 'nav-active' : ''}`} onClick={()=>{setScreen("appearance")}}>Appearance</div>
         </div>
         <div className="account">
           <img className="account-pfp" src={guestPhoto}></img>
@@ -32,7 +40,10 @@ function App() {
         </div>
       </div>
       <div className="rightSide">
-
+        {screen === "main" && <TabMain />}
+        {screen === "schedule" && <TabSchedule />}
+        {screen === "events" && <TabEvents />}
+        {screen === "timer" && <TabTimer />}
         <div className="trackbot-chat"></div>
         <div className="trackbot-logo"></div>
       </div>

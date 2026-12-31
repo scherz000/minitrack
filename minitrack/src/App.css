@@ -9,29 +9,23 @@ main {
   font-family: "Trebuchet MS";
 }
 
-.logo {
-  position: absolute;
-  top: 5px;
-  left: 5px;
-}
-
+/* Sidebar */
 .leftSide {
   width: 250px;
   height: 100vh;
   display: flex;
   flex-direction: column;
-  justify-content: center;
   align-items: center;
-  padding: 20px;
+  padding: 15px;
 
   position: fixed;
   top: 0;
   left: -200px;
+  z-index: 100;
 
-  border-radius: 0 40px 40px 0;
-  border-right: 5px solid rgba(179, 179, 179, 0.3);
-
-  box-shadow: 5px 0 5px 0 rgb(204, 204, 204);
+  background-color: #fafafa;
+  border-right: 1px solid #e5e5e5;
+  box-shadow: 4px 0 16px rgba(0, 0, 0, 0.06);
 
   transition: 0.3s ease;
 }
@@ -40,33 +34,58 @@ main {
   left: 0;
 }
 
+/* Logo */
 .logo {
-  position: absolute;
-  top: 0;
-  left: 0;
-  margin: 30px 20px;
+  margin: 40px 0;
 }
 
 .logo-title {
   font-size: 32px;
   font-weight: 900;
-  color: rgb(122, 122, 122);
+  color: #555;
 }
 
 .logo-slogan {
-  color: rgb(163, 163, 163);
+  color: #999;
+}
+
+/* Navigation */
+.navbar {
+  width: 100%;
 }
 
 .nav-element {
-  font-size: 30px;
-  color: rgb(186, 186, 186);
-  margin: 20px;
+  width: 100%;
+  padding: 10px 16px;
+  margin: 4px 0;
+  border-radius: 10px;
+
+  font-size: 20px;
+  color: #777;
+
+  cursor: pointer;
+  transition: 0.2s ease;
 }
 
-.nav-active {
-  color: rgb(93, 93, 93);
+.nav-element:hover {
+  background: #f0f0f0;
+  color: #333;
 }
 
+.nav-active,
+.nav-active:hover {
+  background: #e8edff;
+  color: #3b5bdb;
+  font-weight: 700;
+}
+
+hr {
+  margin: 20px 0;
+  border: none;
+  border-top: 1px solid rgba(0, 0, 0, 0.2);
+}
+
+/* Account */
 .account {
   position: absolute;
   bottom: 10px;
@@ -74,9 +93,8 @@ main {
   margin: 10px;
   padding-top: 10px;
   width: calc(100% - 15px);
-
   height: 60px;
-  border-top: 1px solid rgb(204, 204, 204);
+  border-top: 1px solid #e5e5e5;
 
   display: flex;
   justify-content: center;
@@ -96,5 +114,11 @@ main {
 
 .account-username {
   font-size: 16px;
-  color: rgb(146, 146, 146);
+  color: #929292;
+}
+
+/* Main content */
+.rightSide {
+  width: 100%;
+  padding: 100px 200px;
 }
