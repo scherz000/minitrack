@@ -29,6 +29,8 @@ function formatWhen(event: Event) {
 function TabEvents() {
   const [events, setEvents] = useState(initialEvents);
   const [selectedList, setSelectedList] = useState<ListName | "All">("All");
+  
+  const [list, setList] = useState<ListName>("Assignments");
 
   const visibleEvents = events
     .filter((e) => selectedList === "All" || e.list === selectedList)
@@ -40,10 +42,42 @@ function TabEvents() {
   const deleteEvent = (id: number) =>
     setEvents(events.filter((e) => e.id !== id));
 
+  const addEvent = (newEvent: Omit<Event, "id" | "done">) => {
+    setEvents((current) => [...current, {...newEvent, id: Date.now(), done: false}]);
+  }
+
+  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    const data = new FormData(e.currentTarget);
+    addEvent({
+      title: data.get("title") as string,
+      note: data.get("note") as string,
+      date: data.get("date") as string,
+      time: data.get("time") as string,
+      list: data.get("list") as ListName, 
+    })
+    e.currentTarget.reset();
+  }
+
   return (
     <div className={styles.page}>
       <h1 className={styles.title}>Events</h1>
       <p className={styles.subtitle}>{visibleEvents.filter((e) => !e.done).length} left to do</p>
+
+      <form className={styles.newEvent} onSubmit={handleSubmit}>
+        <input name="title" type="text" placeholder="Event name" className={styles.newEventName} required/>
+        <input name="date" type="date" placeholder="Event Date" className={styles.newEventDate} required/>
+        <input name="time" type="time" placeholder="Event Time" className={styles.newEventTime} required/>
+        <input name="note" type="text" placeholder="Event Note" className={styles.newEventNote}/>
+        <label>
+          <select name="list" value={list} onChange={(e) => setList(e.target.value as ListName)}>
+            {LISTS.map((name) => (
+              <option key={name} value={name}>{name}</option>
+            ))}
+          </select>
+        </label>
+        <button type="submit" className={styles.newEventButton}>Add Event</button>
+      </form>
 
       <div className={styles.tabs}>
         {(["All", ...LISTS] as const).map((name) => (
